@@ -1,0 +1,47 @@
+{
+  "Node": {
+    "prefix": "node",
+    "body": ["title: ${1:Node_Name}", "---", "$0", "==="],
+    "description": "A node with a title"
+  },
+  "Node with tags": {
+    "prefix": "nodetags",
+    "body": ["title: ${1:Node_Name}", "tags: ${2:tag}", "---", "$0", "==="],
+    "description": "A node with a title and tags"
+  },
+  "Node of a node group": {
+    "prefix": "nodewhen",
+    "body": ["title: ${1:Node_Name}", "when: ${2:condition}", "---", "$0", "==="],
+    "description": "A node that runs when its condition is met"
+  },
+  "Option": {
+    "prefix": "option",
+    "body": ["-> ${1:Option text}", "    $0"],
+    "description": "An option with a body"
+  },
+  "Option with a condition": {
+    "prefix": "optionif",
+    "body": ["-> ${1:Option text} <<if ${2:condition}>>", "    $0"],
+    "description": "An option that is available when its condition is met"
+  },
+  "Line group item": {
+    "prefix": "linegroup",
+    "body": ["=> ${1:Line text}"],
+    "description": "One line of a line group"
+  },
+  "Line group item with a condition": {
+    "prefix": "linegroupif",
+    "body": ["=> ${1:Line text} <<if ${2:condition}>>"],
+    "description": "A line of a line group that can run when its condition is met"
+  },
+  "If and else block": {
+    "prefix": "ifelse",
+    "body": ["<<if ${1:condition}>>", "    $2", "<<else>>", "    $0", "<<endif>>"],
+    "description": "An if block with an else part"
+  },
+  "Once and else block": {
+    "prefix": "onceelse",
+    "body": ["<<once>>", "    $1", "<<else>>", "    $0", "<<endonce>>"],
+    "description": "Statements for the first time, and others for every later time"
+  }
+}
