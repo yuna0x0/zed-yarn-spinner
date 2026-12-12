@@ -1,0 +1,30 @@
+title: Characters
+tags: example
+---
+<<declare $speaker = "Guard">>
+<<declare $cups = 3>>
+
+// Text before the first colon is the name of the character.
+Mira: The ferry leaves at nine.
+Old Tomas: It left at nine yesterday, too.
+Dr. Okafor-Lindqvist: Then we have time for tea.
+船長: 出航します。
+Élodie: D'accord.
+
+// A line without a colon has no character.
+The ferry horn sounds twice.
+
+// An escaped colon is text, so this line has no character.
+Departures\: 09:00, 13:30 and 18:15.
+
+// Only the first colon ends the name.
+Mira: The sign says: "No dogs on deck."
+
+// An expression before the colon means there is no character name.
+{$speaker}: I was told to wait here.
+
+// The line after the name can start with an expression or markup.
+Mira: {$cups} cups is not enough.
+Old Tomas: [shout]It was enough yesterday![/shout]
+Mira:
+===

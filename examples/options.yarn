@@ -1,0 +1,50 @@
+title: Ticket_Office
+tags: example
+---
+<<declare $coins = 12>>
+<<declare $has_ticket = false>>
+<<declare $asked_about_dog = false>>
+
+Clerk: Where to?
+
+-> A ticket to the island, please. <<if $coins >= 10>> #line:ticket01
+    <<set $coins -= 10>>
+    <<set $has_ticket = true>>
+    <<play_sound "stamp" 0.8>>
+    Clerk: One ticket. That leaves you {$coins} coins.
+    -> Is there a return ferry?
+        Clerk: At six. Do not miss it.
+        <<if $coins < 10>>
+            Clerk: You could not pay for a second night anyway.
+        <<else>>
+            Clerk: Or stay the night, if you like.
+        <<endif>>
+    -> Thanks.
+        <<wave Clerk>>
+-> Can I bring my dog? <<once>>
+    <<set $asked_about_dog to true>>
+    Clerk: Not on deck.
+    <<jump Ticket_Office>>
+-> How much is a ticket? <<once if not $has_ticket>>
+    Clerk: Ten coins.
+    <<detour Price_List>>
+    <<jump Ticket_Office>>
+-> Never mind.
+    <<stop>>
+
+<<if $has_ticket>>
+    <<jump Boarding>>
+<<endif>>
+===
+
+title: Price_List
+---
+Clerk: Ten for the island, four for the harbour tour.
+<<return>>
+===
+
+title: Boarding
+---
+<<fade_out 1.5>>
+Mira: Here we go.
+===

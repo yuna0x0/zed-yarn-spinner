@@ -1,199 +1,191 @@
-; Highlights for Yarn Spinner (tree-sitter yarn_spinner)
+; Later patterns take precedence over earlier ones for the same node.
 
-; Comments
 (comment) @comment
 
-; File-level hashtags and inline hashtags
-(file_hashtag
-  (hashtag_marker) @punctuation.special
-  (hashtag_text) @tag)
+; Punctuation
 
-(hashtag
-  (hashtag_marker) @punctuation.special
-  (hashtag_text) @tag)
+[
+  "---"
+  "==="
+  "->"
+  "=>"
+  "{"
+  "}"
+] @punctuation.special
 
-; Node headers
-(title_header
-  (title_kw) @keyword
-  title: (rest_of_line) @title)
+[
+  "<<"
+  ">>"
+  "("
+  ")"
+  "["
+  "]"
+] @punctuation.bracket
 
-(when_header
-  (when_kw) @keyword
-  expr: (_) @expression)
+[
+  ":"
+  ","
+  "."
+] @punctuation.delimiter
 
-(header
-  key: (identifier) @property
-  value: (rest_of_line)? @text.literal)
+; Operators
 
-(header_delimiter) @punctuation.delimiter
+[
+  "="
+  "+="
+  "-="
+  "*="
+  "/="
+  "%="
+  "+"
+  "-"
+  "*"
+  "%"
+  "=="
+  "!="
+  "<"
+  "<="
+  ">"
+  ">="
+  "&&"
+  "||"
+  "^"
+  "!"
+] @operator
 
-; Header when expression variants
-(header_when_expression
-  (always_kw) @keyword)
+(binary_expression
+  operator: "/" @operator)
 
-(header_when_expression
-  (once_kw) @keyword
-  (if_kw)? @keyword)
-
-; Body delimiters
-(body_start) @punctuation.special
-(body_end) @punctuation.special
-
-; Statements and structural arrows
-(shortcut_arrow) @punctuation.special
-(line_group_arrow) @punctuation.special
-
-; Commands
-(command_start) @punctuation.special
-(command_end) @punctuation.special
-(command_text) @preproc
+[
+  "and"
+  "or"
+  "xor"
+  "not"
+  "is"
+  "eq"
+  "neq"
+  "lt"
+  "lte"
+  "gt"
+  "gte"
+  "to"
+] @keyword.operator
 
 ; Keywords
-(if_kw) @keyword
-(elseif_kw) @keyword
-(else_kw) @keyword
-(endif_kw) @keyword
-(once_kw) @keyword
-(endonce_kw) @keyword
-(enum_kw) @keyword
-(endenum_kw) @keyword
-(case_kw) @keyword
-(set_kw) @keyword
-(call_kw) @keyword
-(declare_kw) @keyword
-(jump_kw) @keyword
-(detour_kw) @keyword
-(return_kw) @keyword
-(as_kw) @keyword
-(always_kw) @keyword
 
-; Expression keywords
-(not_kw) @keyword
-(and_kw) @keyword
-(or_kw) @keyword
-(xor_kw) @keyword
-(is_kw) @keyword
-(eq_kw) @keyword
-(neq_kw) @keyword
-(lt_kw) @keyword
-(gt_kw) @keyword
-(lte_kw) @keyword
-(gte_kw) @keyword
+[
+  "title"
+  "when"
+  "always"
+  "set"
+  "declare"
+  "as"
+  "enum"
+  "case"
+  "endenum"
+] @keyword
 
-; Boolean and null literals
-(true_kw) @boolean
-(false_kw) @boolean
-(null_kw) @constant
+[
+  "if"
+  "elseif"
+  "else"
+  "endif"
+  "once"
+  "endonce"
+  "jump"
+  "detour"
+  "return"
+] @keyword.control
 
-; If statements
-(if_clause
-  (if_kw) @keyword)
+; Headers
 
-(else_if_clause
-  (elseif_kw) @keyword)
+(header
+  key: (identifier) @property)
 
-(else_clause
-  (else_kw) @keyword)
+((header
+  key: (identifier) @keyword)
+  (#eq? @keyword "tags"))
 
-; Once statements
-(once_clause
-  (once_kw) @keyword
-  (if_kw)? @keyword)
+(header_value) @string
 
-(once_alternate_clause
-  (else_kw) @keyword)
+(title_header
+  title: (identifier) @title)
 
-; Enum statements
-(enum_statement
-  (enum_kw) @keyword
-  name: (identifier) @type)
+; Hashtags
 
-(enum_case_statement
-  (case_kw) @keyword
-  name: (identifier) @constant
-  operator: (_)? @operator
-  value: (_)? @expression)
+(file_hashtag) @attribute
 
-; Set statement
-(set_statement
-  (set_kw) @keyword
-  operator: (_) @operator)
+(hashtag) @attribute
 
-; Call statement
-(call_statement
-  (call_kw) @keyword)
+; Line IDs are written by tools, so they are shown as comments.
+((hashtag) @comment
+  (#match? @comment "^#(line|shadow):"))
 
-; Declare statement
-(declare_statement
-  (declare_kw) @keyword
-  (as_kw)? @keyword
-  type: (identifier)? @type)
+; Lines
 
-; Jump statements
-(jump_statement
-  (jump_kw) @keyword
-  destination: (identifier)? @function)
+(character_name) @label
 
-(jump_statement
-  (detour_kw) @keyword
-  destination: (identifier)? @function)
+(escape_sequence) @string.escape
 
-; Return statement
-(return_statement
-  (return_kw) @keyword)
+; Markup
 
-; Line condition
-(line_condition
-  (if_kw) @keyword)
+(markup
+  "/" @punctuation.bracket)
 
-(line_condition
-  (once_kw) @keyword
-  (if_kw)? @keyword)
+(markup
+  "=" @punctuation.delimiter)
 
-; Inline expressions
-(expression_start) @punctuation.bracket
-(expression_end) @punctuation.bracket
+(markup_property
+  "=" @punctuation.delimiter)
 
-; Text content
-(text) @text.literal
+(markup
+  name: (identifier) @tag)
 
-; Variables and identifiers
-(variable
-  ; "$" @punctuation.delimiter
-  (identifier) @variable)
+(markup
+  value: (identifier) @string)
 
-(identifier) @identifier
+(markup_property
+  name: (identifier) @attribute)
 
-; Numbers and strings
+(markup_property
+  value: (identifier) @string)
+
+; Commands
+
+(command_text) @function
+
+; Expressions
+
+(variable) @variable
+
 (number) @number
+
 (string) @string
 
-; Expressions and operators
-(binary_expression
-  operator: (_) @operator)
-
-(unary_expression
-  operator: (_) @operator)
-
-(paren_expression
-  "(" @punctuation.bracket
-  ")" @punctuation.bracket)
+[
+  (true)
+  (false)
+] @boolean
 
 (function_call
-  function: (identifier) @function
-  "(" @punctuation.bracket
-  "," @punctuation.delimiter
-  ")" @punctuation.bracket)
+  function: (identifier) @function)
 
-(member_expression
-  type: (identifier)? @type
-  "." @punctuation.delimiter
-  member: (identifier) @property)
+; Declarations and references
 
-; Generic command statement highlighting
-(command_statement
-  (command_start) @punctuation.special
-  (command_end) @punctuation.special)
+(declare_statement
+  type: (identifier) @type)
 
-; Newlines (for debugging/visualization)
-(newline) @punctuation.whitespace
+(enum_statement
+  name: (identifier) @type @enum)
+
+(enum_case_statement
+  name: (identifier) @constant @variant)
+
+(type_member_reference
+  type: (identifier) @type @enum)
+
+(type_member_reference
+  member: (identifier) @constant @variant)
+
+(jump_statement
+  destination: (identifier) @title)

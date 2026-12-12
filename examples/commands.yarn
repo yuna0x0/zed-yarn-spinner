@@ -1,0 +1,69 @@
+#shared
+title: Harbour
+tags: example night
+position: 240,-120
+---
+<<enum Weather>>
+    <<case Clear>>
+    <<case Rain>>
+    <<case Storm>>
+<<endenum>>
+
+// Cases can have values. Then every case of the enum needs one.
+<<enum Fare>>
+    <<case Harbour = 4>>
+    <<case Island = 10>>
+<<endenum>>
+
+<<declare $weather = Weather.Clear>>
+<<declare $purse = 12 as number>>
+<<declare $captain to "Mira">>
+<<declare $next_node = "Mira_Leaves">>
+<<declare $can_sail = $weather != Weather.Storm and $purse >= 10>>
+
+<<set $purse += 3>>
+<<set $purse to max($purse - 1, 0) * 2>>
+<<set $weather = Weather.Rain>>
+
+<<if $weather == Weather.Storm>>
+    Harbour Master: Nobody sails tonight.
+<<elseif $weather is Weather.Rain or dice(6) > 4>>
+    Harbour Master: Take a coat.
+    <<if not $can_sail>>
+        Harbour Master: And more coins.
+    <<endif>>
+<<else>>
+    Harbour Master: Fine weather for it.
+<<endif>>
+
+<<once>>
+    Harbour Master: New here, are you?
+<<else>>
+    Harbour Master: Back again.
+<<endonce>>
+
+<<once if $purse > 20>>
+    Harbour Master: That is a heavy purse.
+<<endonce>>
+
+// A command that Yarn Spinner does not know is passed to the game.
+<<set_lantern on>>
+<<move_camera {$captain} 2.5>>
+<<wait 1>>
+
+<<detour Notice_Board>>
+// The destination of a jump can be an expression.
+<<jump {$next_node}>>
+===
+
+title: Notice_Board
+---
+The board lists three ferries and one missing cat.
+<<return>>
+===
+
+title: Mira_Leaves
+---
+Mira: Good night.
+<<stop>>
+===

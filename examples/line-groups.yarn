@@ -1,0 +1,48 @@
+title: Deck
+tags: example
+---
+<<declare $wind = 2>>
+<<declare $seen_gull = false>>
+
+// One item of a line group runs each time. Conditions limit which items can
+// run.
+=> Sailor: Calm today.
+=> Sailor: Hold on to your hat. <<if $wind > 3>>
+=> Sailor: First crossing? <<once>>
+=> Sailor: You again. <<once if visited("Deck")>> #line:deck04
+=> Sailor: Look, a gull.
+    <<set $seen_gull = true>>
+    <<play_sound "gull">>
+    Mira: Where?
+    -> There, on the mast.
+        Sailor: That one. It follows us every day.
+    -> I do not see it.
+        <<set $seen_gull = false>>
+=> Sailor: Mind the rope.
+    <<if $wind > 3>>
+        Sailor: It whips around in this wind.
+    <<endif>>
+
+Mira: How long is the crossing?
+<<jump Crossing>>
+===
+
+// Nodes with the same title form a node group. The `when` headers decide
+// which one runs.
+title: Crossing
+when: $wind > 3
+---
+Sailor: An hour, in this weather.
+===
+
+title: Crossing
+when: once if $seen_gull
+---
+Sailor: Forty minutes. Ask the gull.
+===
+
+title: Crossing
+when: always
+---
+Sailor: Forty minutes.
+===

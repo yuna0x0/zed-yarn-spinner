@@ -1,21 +1,39 @@
 name = "Yarn Spinner"
 grammar = "yarn_spinner"
-path_suffixes = ["yarn"]
+path_suffixes = ["yarn", "yarn.txt"]
 line_comments = ["// "]
 tab_size = 4
 hard_tabs = false
-word_characters = ["$", "#", "_"]
+word_characters = ["$", "#"]
+autoclose_before = " \t>)]},.:;!?\""
 
-# Auto-closing bracket pairs
+# `not_in` names the scopes of overrides.scm.
 brackets = [
-  { start = "(", end = ")", close = true, newline = false },
-  { start = "[", end = "]", close = true, newline = false },
-  { start = "{", end = "}", close = true, newline = false },
-  { start = "\"", end = "\"", close = true, newline = false },
-  { start = "<", end = ">", close = false, newline = false }, # avoid auto-close to not conflict with << >>
+  # Not closed automatically: Zed types over an inserted closing bracket only
+  # when it is one character long, so typing `>>` would leave `>>>>`.
+  { start = "<<", end = ">>", close = false, newline = false },
+  { start = "{", end = "}", close = true, newline = false, not_in = ["comment"] },
+  { start = "[", end = "]", close = true, newline = false, not_in = ["comment"] },
+  { start = "(", end = ")", close = true, newline = false, not_in = ["comment"] },
+  { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+  # Only for wrapping a selection.
+  { start = "'", end = "'", close = false, newline = false },
+  { start = "<", end = ">", close = false, newline = false },
 ]
 
-# Disable auto-closing single quote in strings (Yarn uses double quotes primarily)
-# and ensure $ and # behave as word characters everywhere.
-[overrides.string]
-completion_query_characters = ["-"]
+# The line after a command that opens a block is indented. The command has to
+# be alone on its line, so a condition at the end of a line does not count.
+increase_indent_pattern = "^\\s*<<\\s*(?:if|elseif|else|once|enum)\\b(?:[^<]|<[^<])*>>\\s*(?://.*)?$"
+
+# A command that continues or closes a block is aligned with the command that
+# opened it. `valid_after` names the `@start.*` captures of indents.scm, which
+# mark blocks that are still open. The closing commands match only until their
+# `>>` is typed: from then on the block is closed and indents.scm places it.
+decrease_indent_patterns = [
+  { pattern = "^\\s*<<\\s*elseif\\b", valid_after = ["if"] },
+  { pattern = "^\\s*<<\\s*else\\b", valid_after = ["if", "once"] },
+  { pattern = "^\\s*<<\\s*endif\\s*>?$", valid_after = ["if"] },
+  { pattern = "^\\s*<<\\s*endonce\\s*>?$", valid_after = ["once"] },
+  { pattern = "^\\s*<<\\s*endenum\\s*>?$", valid_after = ["enum"] },
+  { pattern = "^\\s*===\\s*$", valid_after = ["node"] },
+]

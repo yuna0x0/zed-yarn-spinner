@@ -1,0 +1,32 @@
+title: Markup
+tags: example
+---
+<<declare $stars = 3>>
+<<declare $reader = "Mira">>
+
+// Opening and closing markers.
+Mira: This is [b]bold[/b] and this is [i]italic[/i].
+
+// A marker with a value, and markers with properties.
+Mira: The lamp is [color=red]red[/color] tonight.
+Mira: [wave speed=2 height=0.5]Hello over there![/wave]
+Mira: [shake strength=-1 loop=true label="alarm"]Too loud.[/shake]
+
+// A self-closing marker, and the close-all marker.
+Mira: Wait[pause length=500 /] for it.
+Mira: [b][i]Both[/] and plain again.
+
+// An expression as a value.
+Mira: [size={$stars * 2}]Bigger[/size] with every star.
+
+// Built-in replacement markers.
+Mira: I have {$stars} [plural value={$stars} one="star" other="stars" /].
+Mira: [select value={$reader} Mira="She" Tomas="He" /] is late.
+
+// Inside nomarkup, brackets are text.
+Mira: Write [nomarkup][b] and [/b][/nomarkup] around the word.
+
+// Escaped brackets and braces are text.
+Mira: Use \[b\] for bold and \{ \} for expressions.
+
+===

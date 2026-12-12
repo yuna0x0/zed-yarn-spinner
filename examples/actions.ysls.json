@@ -1,0 +1,47 @@
+{
+  "Commands": [
+    {
+      "YarnName": "play_sound",
+      "Documentation": "Plays a sound effect.",
+      "Signature": "play_sound name volume",
+      "Parameters": [
+        { "Name": "name", "Type": "string", "Documentation": "The name of the sound." },
+        { "Name": "volume", "Type": "number", "DefaultValue": "1", "Documentation": "From 0 to 1." }
+      ]
+    },
+    {
+      "YarnName": "wave",
+      "Documentation": "Makes a character wave.",
+      "Signature": "wave character",
+      "Parameters": [
+        { "Name": "character", "Type": "string", "Documentation": "The character that waves." }
+      ]
+    },
+    {
+      "YarnName": "fade_out",
+      "Documentation": "Fades the screen to black.",
+      "Signature": "fade_out seconds",
+      "Parameters": [
+        { "Name": "seconds", "Type": "number", "Documentation": "How long the fade takes." }
+      ]
+    },
+    {
+      "YarnName": "set_lantern",
+      "Documentation": "Turns the harbour lantern on or off.",
+      "Signature": "set_lantern state",
+      "Parameters": [
+        { "Name": "state", "Type": "string", "Documentation": "on or off." }
+      ]
+    },
+    {
+      "YarnName": "move_camera",
+      "Documentation": "Moves the camera to a character.",
+      "Signature": "move_camera target seconds",
+      "Parameters": [
+        { "Name": "target", "Type": "string", "Documentation": "The character to move to." },
+        { "Name": "seconds", "Type": "number", "Documentation": "How long the move takes." }
+      ]
+    }
+  ],
+  "Functions": []
+}
