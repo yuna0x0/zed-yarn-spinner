@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    name: Build extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-wasip2
+          rustup default stable
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --locked --target wasm32-wasip2 -- -D warnings
+
+      - name: Build
+        run: cargo build --locked --release --target wasm32-wasip2
+
+  queries:
+    name: Check queries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up tree-sitter
+        uses: tree-sitter/setup-action/cli@v2
+        with:
+          tree-sitter-ref: v0.27.2
+
+      - name: Parse examples and compile queries
+        run: script/check-queries.sh
+
+      - name: Check JSON files
+        run: |
+          for file in "snippets/yarn spinner.json" languages/yarn-spinner/semantic_token_rules.json examples/actions.ysls.json; do
+            python3 -m json.tool "$file" > /dev/null
+          done
