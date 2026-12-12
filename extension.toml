@@ -14,3 +14,6 @@ rev = "abe28bf90fe8ba3b013d372a13060fda12887197"
 [language_servers.yarn-spinner-lsp]
 name = "Yarn Spinner LSP"
 languages = ["Yarn Spinner"]
+
+[language_servers.yarn-spinner-lsp.language_ids]
+"Yarn Spinner" = "yarnspinner"
